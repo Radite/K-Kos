@@ -9,7 +9,7 @@ const Footer = ({ setCurrentPage }) => {
     
   return (
     <footer style={{ backgroundColor: '#3a8e8e' }} className="text-white py-16 px-4">
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full px-8">
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           <div>
             <h3 className="text-2xl font-bold mb-2">K'KOS</h3>

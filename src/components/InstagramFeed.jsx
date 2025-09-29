@@ -6,8 +6,8 @@ const instagramPosts = Array.from({ length: 6 });
 
 const InstagramFeed = () => {
   return (
-    <section className="py-20" style={{backgroundColor: '#f9f5f0'}}>
-      <div className="max-w-7xl mx-auto text-center">
+    <section className="py-20 px-4" style={{backgroundColor: '#f9f5f0'}}>
+      <div className="w-full text-center">
         <h2 className="text-4xl font-bold mb-4" style={{color: '#3a506b'}}>#kkoslife</h2>
         <p className="text-lg text-gray-600 mb-8">Follow our journey and share your moments with us.</p>
         
@@ -16,7 +16,6 @@ const InstagramFeed = () => {
             <a href="#" key={i} className="group aspect-square block bg-gray-100 rounded-lg overflow-hidden">
                 <div 
                     className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
-                    // UPDATED LINE BELOW
                     style={{backgroundImage: `url('https://picsum.photos/400/400?random=${i}')`}}
                 ></div>
             </a>

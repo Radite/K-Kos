@@ -5,8 +5,7 @@ const LocationsPage = () => {
     useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, []);
 
     // UPDATED: Changed zoom to 17 and maptype to roadmap
-    const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=AIzaSyA1yxXKxGy2A73w24zfEOQmhZkUrtoj9rs&q=21.791780,-72.182021&zoom=15&maptype=roadmap`;
-
+const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.meta.env.VITE_GOOGLE_MAPS_KEY}&q=21.791780,-72.182021&zoom=15&maptype=roadmap`;
     return (
         <div className="pt-20">
             {/* Hero Section */}
