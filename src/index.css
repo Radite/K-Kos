@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* KKOS Brand Colors */
+  --kkos-primary: #3a8e8e;
+  --kkos-accent: #E5C9A1;
+  --kkos-secondary: #d97b66;
+  --kkos-heading: #efbf04;
+  --kkos-background: #f9f5f0;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Default button styles - more minimal to avoid conflicts */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background-color: transparent;
+}
+
+/* Navigation button specific styles */
+.nav-button {
+  background-color: transparent !important;
+  color: var(--kkos-primary);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+  background-color: var(--kkos-accent) !important;
+  color: var(--kkos-primary);
+  border-color: transparent;
+}
+
+.nav-button.active {
+  background-color: var(--kkos-primary) !important;
+  color: white;
+}
+
+/* Form buttons and other buttons keep minimal styling */
+button:not(.nav-button) {
+  background-color: #f9f9f9;
+}
+
+button:not(.nav-button):hover {
+  border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button:not(.nav-button) {
+    background-color: #f9f9f9;
+  }
+}
+
+.nav-button:focus,
+.nav-button:focus-visible {
+  outline: none !important;
+}
+
+/* Add these styles to your global CSS file or as a CSS module */
+
+/* Fix hamburger menu button color */
+.navbar-toggler {
+  border: 1px solid #0C54CF !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(12, 84, 207, 0.25) !important;
+  outline: none !important;
+}
+
+/* Style the hamburger icon lines to be blue */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230C54CF' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+  width: 1.2em !important;
+  height: 1.2em !important;
+}
+
+/* Fix collapsed navigation menu styling */
+.navbar-collapse {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  margin-top: 10px !important;
+  padding: 1rem !important;
+}
+
+/* Ensure nav links are readable in collapsed state */
+.navbar-nav .nav-link {
+  color: #333333 !important;
+  font-weight: 500 !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+  margin: 2px 0 !important;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: #f8f9fa !important;
+  color: #0C54CF !important;
+}
+
+/* Style the login/signup button in collapsed state */
+.navbar-nav .nav-link.btn-outline-primary {
+  border: 2px solid #0C54CF !important;
+  color: #0C54CF !important;
+  background-color: transparent !important;
+  text-align: center !important;
+  margin-top: 0.5rem !important;
+}
+
+.navbar-nav .nav-link.btn-outline-primary:hover {
+  background-color: #0C54CF !important;
+  color: white !important;
+}
+
+/* Ensure dropdown menus work properly in collapsed state */
+@media (max-width: 991.98px) {
+  .navbar-nav .dropdown-menu {
+    position: static !important;
+    float: none !important;
+    background-color: #f8f9fa !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin-left: 1rem !important;
+    border-radius: 6px !important;
+    margin-top: 0.5rem !important;
+  }
+  
+  .navbar-nav .dropdown-item {
+    color: #333333 !important;
+    padding: 0.5rem 1rem !important;
+  }
+  
+  .navbar-nav .dropdown-item:hover {
+    background-color: #e9ecef !important;
+    color: #0C54CF !important;
+  }
+  
+  .navbar-nav .dropdown-toggle::after {
+    margin-left: 0.5rem !important;
+  }
+}
+
+/* Improve mobile responsiveness */
+@media (max-width: 576px) {
+  .navbar-brand span {
+    font-size: 1.2rem !important;
+  }
+  
+  .navbar-collapse {
+    margin-top: 8px !important;
+    padding: 0.75rem !important;
+  }
+}
