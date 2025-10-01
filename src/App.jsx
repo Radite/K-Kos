@@ -7,12 +7,9 @@ import Footer from './components/Footer';
 // Import page components
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
-import ProcessSustainabilityPage from './pages/ProcessPage';
-import PressPage from './pages/PressPage';
 import GalleryPage from './pages/GalleryPage';
 import InsightsPage from './pages/InsightsPage';
 import ContactPage from './pages/ContactPage';
-import LocationsPage from './pages/LocationsPage';
 import CollaboratePage from './pages/CollaboratePage';
 
 const App = () => {
@@ -22,12 +19,9 @@ const App = () => {
     switch(currentPage) {
       case 'home': return <HomePage setCurrentPage={setCurrentPage} />;
       case 'about': return <AboutPage setCurrentPage={setCurrentPage} />;
-      case 'process': return <ProcessSustainabilityPage setCurrentPage={setCurrentPage} />;
-      case 'press': return <PressPage setCurrentPage={setCurrentPage} />;
       case 'gallery': return <GalleryPage setCurrentPage={setCurrentPage} />;
       case 'insights': return <InsightsPage setCurrentPage={setCurrentPage} />;
       case 'contact': return <ContactPage setCurrentPage={setCurrentPage} />;
-      case 'locations': return <LocationsPage setCurrentPage={setCurrentPage} />;
       case 'collaborate': return <CollaboratePage setCurrentPage={setCurrentPage} />;
       default: return <HomePage setCurrentPage={setCurrentPage} />;
     }

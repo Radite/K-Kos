@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react';
-import { Instagram, Facebook, Twitter } from 'lucide-react';
+import { Instagram, Facebook, Twitter, MapPin } from 'lucide-react';
 
 const ContactPage = () => {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, []);
 
+  const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.meta.env.VITE_GOOGLE_MAPS_KEY}&q=21.791780,-72.182021&zoom=15&maptype=roadmap`;
+
   return (
     <div className="pt-20">
-      {/* Hero Section - UPDATED with background image */}
+      {/* Hero Section */}
       <section className="relative py-28 px-4 text-center bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2828&auto=format&fit=crop')" }}>
          <div className="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
         <div className="relative max-w-4xl mx-auto">
@@ -67,6 +69,45 @@ const ContactPage = () => {
                      <p className="mt-4 text-lg text-gray-600">@kkoslife</p>
                 </div>
             </div>
+        </div>
+      </section>
+
+      {/* Find Us Section */}
+      <section className="py-20 px-4" style={{backgroundColor: '#f9f5f0'}}>
+        <div className="max-w-4xl mx-auto text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4" style={{ color: '#3a506b' }}>Find Us</h2>
+          <p className="text-lg text-gray-700">Visit our studio and experience KKOS in person in Turks & Caicos.</p>
+        </div>
+
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 className="text-3xl font-bold mb-4" style={{ color: '#3a506b' }}>Our Studio</h3>
+            <p className="text-lg text-gray-700 mb-8">
+              Every ceramic and bikini is crafted by hand in our Turks & Caicos studio, surrounded by ocean breeze and island energy.
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <MapPin size={24} style={{ color: '#d97b66' }} />
+                <div>
+                  <p className="font-semibold text-gray-800">Studio Address</p>
+                  <p className="text-gray-600">123 Island Way, Providenciales, Turks & Caicos</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Map */}
+          <div className="h-96 rounded-2xl overflow-hidden shadow-xl">
+            <iframe
+              src={mapEmbedUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
       </section>
     </div>

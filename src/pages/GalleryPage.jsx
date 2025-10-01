@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { ShoppingBag, Camera, Send } from 'lucide-react';
 
 const GalleryPage = ({ setCurrentPage }) => {
-  const [filter, setFilter] = useState('all');
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, []);
 
   const galleryItems = [
@@ -15,8 +14,6 @@ const GalleryPage = ({ setCurrentPage }) => {
     { category: 'stationery', title: 'Island Life Journal', price: '$40', imageUrl: '/stationery.jpg' },
     { category: 'ceramics', title: 'Wave Plate Set', price: '$120', imageUrl: '/ceramics.jpeg' },
   ];
-  
-  const filteredItems = filter === 'all' ? galleryItems : galleryItems.filter(item => item.category === filter);
 
   return (
     <div className="pt-20">
@@ -29,21 +26,10 @@ const GalleryPage = ({ setCurrentPage }) => {
         </div>
       </section>
 
-      {/* Filter Buttons */}
-      <section className="py-8 px-4 bg-white sticky top-20 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
-          {['all', 'ceramics', 'clothing', 'stationery'].map(cat => (
-            <button key={cat} onClick={() => setFilter(cat)} className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${filter === cat ? 'text-white shadow-lg transform scale-105' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`} style={filter === cat ? { backgroundColor: '#3a8e8e' } : {}}>
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Gallery Grid */}
       <section className="py-20 px-4" style={{ backgroundColor: '#f9f5f0' }}>
         <div className="max-w-7xl mx-auto grid md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredItems.map((item, idx) => (
+          {galleryItems.map((item, idx) => (
             <div key={idx} className="group cursor-pointer" style={{ animation: `fadeIn 0.6s ease forwards ${idx * 50}ms`, opacity: 0 }}>
               <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
                 <img
@@ -75,7 +61,6 @@ const GalleryPage = ({ setCurrentPage }) => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {Array.from({length: 4}).map((_, i)=>(
                     <div key={i} className="relative aspect-square bg-gray-200 rounded-lg group overflow-hidden">
-                        {/* CORRECTED LINE BELOW */}
                         <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: `url('https://picsum.photos/500/500?random=${i+10}')`}}></div>
                         <div className="absolute inset-0 bg-black bg-opacity-50 p-4 flex items-end opacity-0 group-hover:opacity-100 transition-opacity">
                             <p className="text-white text-sm">"Absolutely in love with my new vase!" - @jess</p>
@@ -98,12 +83,7 @@ const GalleryPage = ({ setCurrentPage }) => {
           </div>
       </section>
       
-       {/* Closing Section */}
-       <section className="py-16 text-center bg-white">
-          <button onClick={() => setCurrentPage('insights')} className="text-xl font-medium text-gray-700 hover:text-black transition-colors">
-            Explore the stories that inspire these collections →
-          </button>
-      </section>
+
     </div>
   );
 };

@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import { ArrowRight, Instagram } from 'lucide-react';
-import PartnersCarousel from '../components/PartnersCarousel'; // Import the updated component
-import InstagramFeed from '../components/InstagramFeed'; // Import the new component
+import InstagramFeed from '../components/InstagramFeed';
 
 const HomePage = ({ setCurrentPage }) => {
     const productsRef = useRef(null);
@@ -34,54 +33,57 @@ const HomePage = ({ setCurrentPage }) => {
         </div>
       </section>
 
-{/* Featured Collections */}
-<section ref={productsRef} className="py-20 px-4" style={{backgroundColor: '#f9f5f0'}}>
-  <div className="w-full px-8">
-    <div className="grid md:grid-cols-3 gap-8">
-      {['Ceramics', 'Clothing', 'Stationery'].map((item, idx) => (
-        <div 
-          key={idx} 
-          className="group relative h-96 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300" 
-          onClick={() => setCurrentPage('gallery')}
-        >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div className={`h-full w-full bg-cover bg-center ${
-                item === 'Ceramics' ? 'bg-[url(/ceramics.jpeg)]' :
-                item === 'Clothing' ? 'bg-[url(/clothing.jpg)]' :
-                'bg-[url(/stationery.jpg)]'
-            }`}></div>
-            <div className="absolute bottom-0 left-0 p-8 text-white">
-                <h3 className="text-3xl font-bold mb-2">{item}</h3>
-                <span className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all">
-                  Shop Now <ArrowRight size={20}/>
-                </span>
-            </div>
+      {/* Featured Collections */}
+      <section ref={productsRef} className="py-20 px-4" style={{backgroundColor: '#f9f5f0'}}>
+        <div className="w-full px-8">
+          <div className="grid md:grid-cols-3 gap-8">
+            {['Ceramics', 'Clothing', 'Stationery'].map((item, idx) => (
+              <div 
+                key={idx} 
+                className="group relative h-96 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+              >
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div className={`h-full w-full bg-cover bg-center ${
+                      item === 'Ceramics' ? 'bg-[url(/ceramics.jpeg)]' :
+                      item === 'Clothing' ? 'bg-[url(/clothing.jpg)]' :
+                      'bg-[url(/stationery.jpg)]'
+                  }`}></div>
+                  <div className="absolute bottom-0 left-0 p-8 text-white">
+                      <h3 className="text-3xl font-bold mb-2">{item}</h3>
+                  </div>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
-
+      </section>
       
-      {/* Partners Carousel - NOW SMOOTH! */}
-      <PartnersCarousel />
+      {/* Made In TCI Section */}
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-5xl mx-auto text-center">
+          <img 
+            src="/MadeInTci.jpg" 
+            alt="Made In TCI" 
+            className="h-24 w-auto mx-auto object-contain"
+          />
+        </div>
+      </section>
 
       {/* About KKOS Mini Story */}
       <section className="py-20 px-4" style={{backgroundColor: '#f9f5f0'}}>
         <div className="w-full px-8 grid md:grid-cols-2 gap-12 items-center">
-<div className="grid grid-cols-2 gap-4">
-    <div className="h-80 rounded-2xl bg-cover bg-center bg-[url(/ceramics.jpeg)]"></div>
-    <div className="h-80 rounded-2xl bg-cover bg-center bg-[url(/clothing.jpg)] self-end"></div>
-</div>
-            <div>
-              <h2 className="text-4xl font-bold mb-4" style={{color: '#3a506b'}}>The K'KOS Story</h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-                  K'KOS is inspired by island life, blending timeless craftsmanship with modern design. Every piece reflects creativity, calm, and the freedom of our home in Turks & Caicos.
-              </p>
-              <button onClick={() => setCurrentPage('about')} className="flex items-center gap-2 font-semibold transition-all hover:gap-3" style={{ color: '#d97b66' }}>
-                  Learn More About Us <ArrowRight size={20} />
-              </button>
-            </div>
+          <div className="grid grid-cols-2 gap-4">
+              <div className="h-80 rounded-2xl bg-cover bg-center bg-[url(/ceramics.jpeg)]"></div>
+              <div className="h-80 rounded-2xl bg-cover bg-center bg-[url(/clothing.jpg)] self-end"></div>
+          </div>
+          <div>
+            <h2 className="text-4xl font-bold mb-4" style={{color: '#3a506b'}}>The K'KOS Story</h2>
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                K'KOS is inspired by island life, blending timeless craftsmanship with modern design. Every piece reflects creativity, calm, and the freedom of our home in Turks & Caicos.
+            </p>
+            <button onClick={() => setCurrentPage('about')} className="flex items-center gap-2 font-semibold transition-all hover:gap-3" style={{ color: '#d97b66' }}>
+                Learn More About Us <ArrowRight size={20} />
+            </button>
+          </div>
         </div>
       </section>
       
@@ -90,17 +92,17 @@ const HomePage = ({ setCurrentPage }) => {
           <div className="w-full px-4 text-center">
               <h2 className="text-4xl font-bold mb-4" style={{color: '#3a506b'}}>Come Create With Us</h2>
               <p className="text-lg text-gray-600 mb-8">Join our community for hands-on workshops and unique island events.</p>
-<div className="grid md:grid-cols-2 gap-4 mb-8">
-    <div className="aspect-[16/9] rounded-2xl bg-cover bg-center bg-[url(/ceramics.jpeg)]"></div>
-    <div className="aspect-[16/9] rounded-2xl bg-cover bg-center bg-[url(/clothing.jpg)]"></div>
-</div>
+              <div className="grid md:grid-cols-2 gap-4 mb-8">
+                  <div className="aspect-[16/9] rounded-2xl bg-cover bg-center bg-[url(/ceramics.jpeg)]"></div>
+                  <div className="aspect-[16/9] rounded-2xl bg-cover bg-center bg-[url(/clothing.jpg)]"></div>
+              </div>
               <button onClick={() => setCurrentPage('insights')} className="px-8 py-3 rounded-full font-semibold border-2 transition-all duration-300 hover:bg-gray-50" style={{ borderColor: '#3a8e8e', color: '#3a8e8e' }}>
                 View All Events
               </button>
           </div>
       </section>
 
-      {/* Instagram Feed - UPDATED */}
+      {/* Instagram Feed */}
       <InstagramFeed />
 
       {/* Closing Statement */}
