@@ -52,15 +52,20 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'backdrop-blur-md bg-white/90 shadow-lg' : 'bg-white shadow-sm'}`}>
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex items-center cursor-pointer transform hover:scale-105 transition-transform" onClick={() => handleNavigation('home')}>
-            <div className="relative">
-              <div className="text-3xl font-bold tracking-wider" style={{ color: '#3a8e8e' }}>K'KOS</div>
-              <div className="absolute -bottom-1 left-0 w-full h-0.5" style={{ backgroundColor: '#efbf04' }}></div>
+        <div className="flex items-center h-20">
+          {/* Logo - Left */}
+          <div className="flex-shrink-0">
+            <div className="flex items-center cursor-pointer transform hover:scale-105 transition-transform" onClick={() => handleNavigation('home')}>
+              <img 
+                src="/Logo.jpg" 
+                alt="K'KOS Logo" 
+                className="h-12 w-auto object-contain"
+              />
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center space-x-8">
+          {/* Navigation Links - Center */}
+          <div className="hidden lg:flex flex-1 justify-center items-center space-x-8">
             {navLinks.map((item) => (
               <button 
                 key={item.page} 
@@ -73,7 +78,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
 
             <div className="relative" onMouseEnter={handleAboutMouseEnter} onMouseLeave={handleAboutMouseLeave}>
               <button className={`nav-button relative font-medium transition-colors group flex items-center gap-1 ${aboutPages.includes(currentPage) ? 'active' : ''}`}>
-                  About <ChevronDown size={16} />
+                  About Us <ChevronDown size={16} />
               </button>
               {isAboutDropdownOpen && (
                   <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-white rounded-lg shadow-xl ring-1 ring-black ring-opacity-5 py-2">
@@ -85,19 +90,23 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
                   </div>
               )}
             </div>
-
-             <button className="px-5 py-2.5 rounded-full font-medium text-sm text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg" style={{ backgroundColor: '#d97b66' }} onClick={() => handleNavigation('collaborate')}>
-                {"Let's Collaborate"}
-             </button>
           </div>
 
-          {/* FIXED: Changed text-kkos-primary to text-black for visibility */}
-          <button className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-black" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {/* CTA Button - Right */}
+          <div className="hidden lg:flex flex-shrink-0">
+            <button className="px-5 py-2.5 rounded-full font-medium text-sm text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg" style={{ backgroundColor: '#d97b66' }} onClick={() => handleNavigation('collaborate')}>
+                {"Let's Collaborate"}
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button className="lg:hidden ml-auto p-2 rounded-lg hover:bg-gray-100 transition-colors text-black" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
+      {/* Mobile Menu */}
       <div className={`lg:hidden fixed inset-x-0 top-20 transition-all duration-500 ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
         <div className="backdrop-blur-xl bg-white/95 border-t shadow-xl">
           <div className="px-4 py-6 space-y-2">
@@ -107,7 +116,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
               </button>
             ))}
             <div className="px-4 py-2">
-                <p className="font-bold text-gray-800">About</p>
+                <p className="font-bold text-gray-800">About Us</p>
                 <div className="pl-4 border-l-2 mt-2 space-y-1">
                     {aboutSubLinks.map(subLink => (
                         <button key={subLink.page} onClick={() => handleNavigation(subLink.page)} className="block w-full text-left py-2 text-gray-600 font-medium hover:text-gray-900">
@@ -118,7 +127,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
             </div>
             <button className="w-full mt-4 px-6 py-3 rounded-full font-medium text-white" style={{ backgroundColor: '#d97b66' }} onClick={() => handleNavigation('collaborate')}>
                {"Let's Collaborate"}
-             </button>
+            </button>
           </div>
         </div>
       </div>
